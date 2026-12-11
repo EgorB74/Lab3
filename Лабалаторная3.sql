@@ -15,6 +15,11 @@ LEFT JOIN public.labs l ON l.department_num = d.department_num
 SELECT * FROM public.departments d
 RIGHT JOIN public.labs l ON l.department_num = d.department_num
 
+--выявление нарушение целостности данных
+SELECT l.* 
+FROM public.labs l
+LEFT JOIN public.departments d ON l.department_num = d.department_num
+WHERE d.department_num IS NULL;
 
 --восстановление целостности
 DELETE FROM public.labs
